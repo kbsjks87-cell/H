@@ -1,55 +1,36 @@
-import discord
-from discord.ext import commands
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Studio | الواجهة الرسمية</title>
+    <style>
+        body { background-color: #0a0a0a; color: #fff; font-family: 'Segoe UI', Tahoma, sans-serif; text-align: center; margin: 0; padding: 0; }
+        .hero { padding: 100px 20px; background: linear-gradient(135deg, #1a1a1a, #000); }
+        h1 { color: #d4af37; font-size: 3em; margin-bottom: 10px; }
+        p { color: #ccc; font-size: 1.2em; max-width: 600px; margin: 0 auto 30px; }
+        .btn { display: inline-block; padding: 15px 30px; background-color: #d4af37; color: #000; text-decoration: none; font-weight: bold; border-radius: 5px; transition: 0.3s; }
+        .btn:hover { background-color: #fff; transform: scale(1.05); }
+        .section { padding: 50px 20px; }
+        .footer { padding: 20px; color: #555; font-size: 0.9em; border-top: 1px solid #222; }
+    </style>
+</head>
+<body>
 
-# إعدادات البوت والصلاحيات
-intents = discord.Intents.default()
-intents.message_content = True
-bot = commands.Bot(command_prefix="!", intents=intents)
+    <div class="hero">
+        <h1>Dragon Studio</h1>
+        <p>نظام إداري متكامل لسيرفرك. احترافية، سرعة، وفخامة في التحكم.</p>
+        <a href="https://discord.gg/dr10" class="btn">انضم إلينا الآن</a>
+    </div>
 
-# رابط دعوة سيرفر Dragon Studio
-DISCORD_INVITE = "https://discord.gg/dr10"
+    <div class="section">
+        <h2>خدماتنا</h2>
+        <p>أوامر إدارية متطورة، نظام حماية، ولوحة تحكم خاصة.</p>
+    </div>
 
-@bot.event
-async def on_ready():
-    print(f"تم تسجيل الدخول بنجاح باسم: {bot.user}")
-    print(f"حقوق السيرفر: Dragon Studio")
+    <div class="footer">
+        حقوق الملكية © 2026 Dragon Studio - جميع الحقوق محفوظة
+    </div>
 
-@bot.command()
-@commands.has_permissions(administrator=True)
-async def panel(ctx):
-    """لوحة تحكم إدارية مصغرة للتحكم في السيرفر"""
-    embed = discord.Embed(
-        title="control Panel | لوحة التحكم الإدارية",
-        description="مرحباً بك في لوحة تحكم سيرفر **Dragon Studio**.",
-        color=discord.Color.gold()
-    )
-    embed.add_field(name="🔗 رابط انضمام السيرفر", value=f"[انقر هنا للانضمام]({DISCORD_INVITE})", inline=False)
-    embed.add_field(name="⚙️ الأوامر المتاحة", value="`!kick`, `!ban`, `!clear`", inline=False)
-    embed.set_footer(text="Dragon Studio - جميع الحقوق محفوظة © 2026")
-    
-    await ctx.send(embed=embed)
-
-@bot.command()
-@commands.has_permissions(kick_members=True)
-async def kick(ctx, member: discord.Member, *, reason=None):
-    """طرد عضو من السيرفر"""
-    await member.kick(reason=reason)
-    await ctx.send(f"تم طرد العضو {member.mention} بنجاح. | Dragon Studio")
-
-@bot.command()
-@commands.has_permissions(ban_members=True)
-async def ban(ctx, member: discord.Member, *, reason=None):
-    """حظر عضو من السيرفر"""
-    await member.ban(reason=reason)
-    await ctx.send(f"تم حظر العضو {member.mention} من السيرفر. | Dragon Studio")
-
-@bot.command()
-@commands.has_permissions(manage_messages=True)
-async def clear(ctx, amount: int):
-    """حذف الرسائل"""
-    await ctx.channel.purge(limit=amount + 1)
-    msg = await ctx.send(f"تم مسح {amount} رسالة بنجاح.")
-    await msg.delete(delay=3)
-
-# ضع توكن بوتك هنا
-bot.run("حط_التوكن_هنا")
+</body>
+</html>
